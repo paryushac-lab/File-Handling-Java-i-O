@@ -1,0 +1,38 @@
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+public class ZomatoOrderLogger {
+
+    // Method to append order details to the log file
+    public static void logOrder(String orderDetails) {
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        String currentDateTime = LocalDateTime.now().format(formatter);
+
+        try {
+            // Open file in append mode
+            FileWriter writer = new FileWriter("zomato_orders.log", true);
+
+            // Write date, time, and order details
+            writer.write(currentDateTime + " - Ordered: " + orderDetails + "\n");
+
+            writer.close();
+
+            System.out.println("Order logged successfully.");
+
+        } catch (IOException e) {
+            System.out.println("Error writing to log file.");
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+
+        // Simulate multiple orders
+        logOrder("Paneer Tikka");
+        logOrder("Veg Biryani");
+        logOrder("Chocolate Brownie");
+    }
+}

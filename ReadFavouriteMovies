@@ -1,0 +1,28 @@
+import java.io.FileReader;
+import java.io.BufferedReader;
+import java.io.IOException;
+
+public class ReadFavoriteMovies {
+    public static void main(String[] args) {
+
+        try {
+            // Open the file for reading
+            FileReader fileReader = new FileReader("fav_movies.txt");
+            BufferedReader bufferedReader = new BufferedReader(fileReader);
+
+            String movie;
+
+            // Read and print each line
+            while ((movie = bufferedReader.readLine()) != null) {
+                System.out.println(movie);
+            }
+
+            // Close the reader
+            bufferedReader.close();
+
+        } catch (IOException e) {
+            System.out.println("An error occurred while reading the file.");
+            e.printStackTrace();
+        }
+    }
+}

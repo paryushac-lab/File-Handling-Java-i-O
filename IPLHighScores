@@ -1,0 +1,47 @@
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class IPLHighScores {
+
+    public static void main(String[] args) {
+
+        try {
+            // Read from input file
+            BufferedReader reader = new BufferedReader(new FileReader("ipl_scores.txt"));
+
+            // Write to output file
+            BufferedWriter writer = new BufferedWriter(new FileWriter("high_scores.txt"));
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                // Split the line into match name and score
+                String[] data = line.split(",");
+
+                String match = data[0].trim();
+                int score = Integer.parseInt(data[1].trim());
+
+                // Write only scores above 180
+                if (score > 180) {
+                    writer.write(match + ", " + score);
+                    writer.newLine();
+                }
+            }
+
+            reader.close();
+            writer.close();
+
+            System.out.println("High-scoring matches written to high_scores.txt");
+
+        } catch (IOException e) {
+            System.out.println("File error occurred.");
+            e.printStackTrace();
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid score format in the file.");
+        }
+    }
+}

@@ -1,0 +1,52 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class TestResultLogger {
+
+    // Method to record test results
+    public static void recordTestResult(String testName, String status) {
+        try {
+            // Open file in append mode
+            FileWriter writer = new FileWriter("test_results.txt", true);
+
+            writer.write(testName + " : " + status + "\n");
+
+            writer.close();
+
+        } catch (IOException e) {
+            System.out.println("Error writing test result.");
+            e.printStackTrace();
+        }
+    }
+
+    public static void main(String[] args) {
+
+        // Run 3 sample tests
+        recordTestResult("Login Test", "PASS");
+        recordTestResult("Search Product Test", "FAIL");
+        recordTestResult("Checkout Test", "PASS");
+
+        System.out.println("Test results saved successfully.\n");
+
+        // Verify by reading the file
+        System.out.println("Verifying saved test results:");
+
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader("test_results.txt"));
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+
+            reader.close();
+
+        } catch (IOException e) {
+            System.out.println("Error reading test results.");
+            e.printStackTrace();
+        }
+    }
+}
